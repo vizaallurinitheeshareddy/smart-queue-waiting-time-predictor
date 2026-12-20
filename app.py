@@ -1,3 +1,4 @@
+import os
 from html import escape
 from pathlib import Path
 
@@ -363,4 +364,6 @@ with gr.Blocks(title="Smart Queue Predictor") as demo:
     demo.load(None, None, None, js=FORCE_LIGHT)
 
 if __name__ == "__main__":
-    demo.launch(theme=theme, css=CSS)
+    # Render gives the port in the PORT variable; locally it stays 7860
+    demo.launch(server_name="0.0.0.0", server_port=int(os.environ.get("PORT", 7860)),
+                theme=theme, css=CSS)
